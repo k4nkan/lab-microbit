@@ -45,6 +45,10 @@ STEP_LABELS = {
     "arrange": "自由アレンジ",
     "finished": "終了",
 }
+# 論文・図での表記。2.6.0 で T1（準備）と T3（書き込み方法）を削除して欠番にしたため、
+# ログの step_id は変えずに、表示するときだけ T1〜T6 に詰める（2.6.0 以降のデータのみ）
+DISPLAY_STEP_IDS = {"T2": "T1", "T4": "T2", "T5": "T3", "T6": "T4", "T7": "T5", "T8": "T6", "arrange": "AR"}
+DISPLAY_IDS_FROM = (2, 6, 0)
 HELP_EVENTS = ("hint_opened", "answer_opened", "arrange_hint_opened")
 
 
@@ -90,6 +94,18 @@ class Dataset:
     def name(self) -> str:
         return self.path.name
 
+    @property
+    def uses_display_ids(self) -> bool:
+        """True when every task version in this dataset is 2.6.0 or later (the T1–T6 renumbering applies)."""
+        versions = self.summary.get("task_versions") or []
+        return bool(versions) and all(tuple(map(int, v.split("."))) >= DISPLAY_IDS_FROM for v in versions)
+
+    def display_id(self, step_id: str) -> str:
+        """Step ID as written in the paper and figures (T2 → T1, …). Logs keep the original step_id."""
+        if step_id == "arrange":
+            return "AR"
+        return DISPLAY_STEP_IDS.get(step_id, step_id) if self.uses_display_ids else step_id
+
     @cached_property
     def problem(self) -> pd.DataFrame:
         df = _csv(self.path / "problem_events.csv", ("time_local",))
@@ -110,6 +126,7 @@ class Dataset:
         df = _csv(self.path / "steps.csv", ("first_viewed_local",))
         if not df.empty:
             df["label"] = df["step_id"].map(STEP_LABELS)
+            df["display_id"] = df["step_id"].map(self.display_id)
             df["time_on_step_min"] = df["time_on_step_sec"] / 60
         return df
 
@@ -660,7 +677,7 @@ def _bands(ax, ds: Dataset, label: bool = True) -> None:
             ax.text(
                 b["start_min"] + 0.2,
                 1.01,
-                b["step_id"].replace("arrange", "AR"),
+                ds.display_id(b["step_id"]),
                 transform=ax.get_xaxis_transform(),
                 fontsize=8,
                 color="0.35",
@@ -693,7 +710,7 @@ def plot_step_time(ds: Dataset, ax=None):
     ax = ax or plt.subplots(figsize=(8, 4.5))[1]
     longest = steps["time_on_step_min"].idxmax()
     colors = ["0.1" if i == longest else "0.75" for i in steps.index]
-    ax.barh(steps["step_id"] + " " + steps["label"].fillna(""), steps["time_on_step_min"], color=colors)
+    ax.barh(steps["display_id"] + " " + steps["label"].fillna(""), steps["time_on_step_min"], color=colors)
     ax.invert_yaxis()
     ax.set(xlabel="滞在時間（分）")
     ax.spines[["top", "right"]].set_visible(False)

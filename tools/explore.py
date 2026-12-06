@@ -25,6 +25,7 @@ print(
     ds.steps[
         [
             "step_id",
+            "display_id",
             "label",
             "time_on_step_min",
             "code_changes",
