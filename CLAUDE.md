@@ -25,7 +25,7 @@ micro:bit / MakeCode を使った学習実験の研究リポジトリ。実験�
 | `microbit-research-website/` | 問題サイト（React/Vite）と API（FastAPI）。教材は `frontend/src/tasks.ts` |
 | `tools/` | データセット作成（`build-dataset.py`）と分析（`mblog.py` がローダー、`explore.py` が探索用）。図は `tools/out/<データセット>/` |
 | `docs/` | 利用者向けドキュメント。README は入口だけにして、詳細はここに書く |
-| `research/` | 研究ノート（Obsidian vault）。進捗・ゼミ・判断・論文・発表構成 |
+| `research/` | 研究ノート（Obsidian vault）。進捗（ゼミ・MTG を含む）・判断・論文・発表構成 |
 
 ## よく使うコマンド
 
@@ -49,5 +49,5 @@ make format       # TypeScript（Prettier）と Python（ruff）を整形
 ## 研究ノートの扱い
 
 - 作業で重要な判断をしたら `research/decisions/YYYY-MM-DD-<題名>.md` に `research/_templates/decision.md` の形式で残す。
-- その日の進捗は `/log` で `research/log/YYYY-MM-DD.md` にまとめる。
+- その日の進捗は `/log` で `research/log/YYYY-MM-DD.md` にまとめる。ゼミ・MTG の内容も別ファイルにせず、その日のログに書く。
 - 教材（`tasks.ts`）やログ形式を変えたら、`TASK_VERSION` の更新と、どの実験から変わったかを決定記録に書く。
