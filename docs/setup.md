@@ -1,5 +1,19 @@
 # セットアップと起動
 
+## 前提ソフト
+
+| ソフト | 用途 | バージョン |
+| --- | --- | --- |
+| Git | submodule を含めた取得 | — |
+| Node.js（npm） | ローカル MakeCode（pxt）、Edit Logger、問題サイト（Vite） | 22 LTS 以上（Vite 8 は 20.19 以上が必要） |
+| Python 3 | API（FastAPI）、editor UI の配信（`python3 -m http.server`）、分析 | 3.10 以上 |
+| Chrome または Edge | MakeCode から micro:bit への書き込み・記録（WebUSB） | Safari・Firefox は WebUSB 非対応 |
+
+- macOS を前提にしています（Makefile でブラウザを `open` で開き、`make stop` で `lsof` を使うため）。`git` と `make` は Xcode Command Line Tools（`xcode-select --install`）で入ります。
+- `make setup` と、MakeCode で拡張を GitHub から読み込むときにネットワーク接続が必要です。
+- micro:bit はデータ転送に対応した USB ケーブルでつなぎます。
+- 統合ログは PC の時刻で並べるため、時刻の自動設定を有効にしておきます。
+
 ## 取得
 
 submodule を含めて取得します。
