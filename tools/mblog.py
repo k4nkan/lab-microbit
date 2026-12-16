@@ -136,7 +136,10 @@ class Dataset:
 
     @cached_property
     def sensors(self) -> pd.DataFrame:
-        return _csv(self.path / "sensors.csv", ("time_local",))
+        df = _csv(self.path / "sensors.csv", ("time_local",))
+        if "ledMask" in df:  # 点いている LED の数（0 なら画面に何も出ていない）
+            df["lit"] = df["ledMask"].fillna(0).astype(int).map(lambda m: bin(m).count("1"))
+        return df
 
     @cached_property
     def timeline(self) -> pd.DataFrame:
@@ -170,7 +173,11 @@ class Dataset:
                 marks.append(("arrange", r["t_sec"]))
             elif r["event_type"] == "session_completed":
                 marks.append(("finished", r["t_sec"]))
-        end = self.summary.get("duration_min", 0) * 60 or (marks[-1][1] if marks else 0)
+        # 実行中の実験は duration_min が null なので、最後のログまでを今のステップとする
+        end = (self.summary.get("duration_min") or 0) * 60
+        if not end and not self.timeline.empty:
+            end = self.timeline["t_sec"].max()
+        end = end or (marks[-1][1] if marks else 0)
         rows = []
         for i, (step, start) in enumerate(marks):
             stop = marks[i + 1][1] if i + 1 < len(marks) else end
@@ -269,6 +276,8 @@ SENSOR_LABELS = {
     "lightLevel": "明るさ",
     "soundLevel": "音の大きさ",
 }
+# 閾値の対象にはならないが、センサーと並べて描ける列
+PANEL_LABELS = {**SENSOR_LABELS, "lit": "点いている LED"}
 _FLIP = {">": "<", "<": ">", ">=": "<=", "<=": ">=", "==": "==", "!=": "!="}
 _NUMBER = r"(-?\d+(?:\.\d+)?)"
 _OP = r"(>=|<=|==|!=|>|<)"
@@ -543,7 +552,7 @@ def plot_sensing(ds: Dataset, steps: list[str] | None = None, sensors: list[str]
                 ax.hlines(
                     r["value"], start, max(stop, start + 0.05), colors=color, lw=1.6, ls="-" if r["reached"] else ":"
                 )
-        ax.set_ylabel(SENSOR_LABELS[col], fontsize=9)
+        ax.set_ylabel(PANEL_LABELS[col], fontsize=9)
         ax.spines[["top", "right"]].set_visible(False)
     if xlim:
         axes[-1].set_xlim(xlim)
@@ -644,7 +653,7 @@ def plot_scene(
         lo, hi = min([s[col].min(), *levels]), max([s[col].max(), *levels])
         pad = (hi - lo) * 0.18 or 1
         ax.set_ylim(lo - pad, hi + pad)
-        ax.set_ylabel(SENSOR_LABELS[col], fontsize=9)
+        ax.set_ylabel(PANEL_LABELS[col], fontsize=9)
         ax.spines[["top", "right"]].set_visible(False)
     change_t = [a for a, _, _ in edits if a > start_min]
     axes[-1].plot(change_t, [0] * len(change_t), "|", color="0.3", ms=8, transform=axes[-1].get_xaxis_transform())

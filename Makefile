@@ -12,7 +12,7 @@ API_PORT := 8000
 SITE_PORT := 5173
 ANALYSIS_PY := $(if $(wildcard $(ROOT_DIR)/tools/.venv/bin/python),$(ROOT_DIR)/tools/.venv/bin/python,python3)
 
-.PHONY: setup dev experiment build stop dataset analysis-setup analysis format
+.PHONY: setup dev experiment build stop dataset analysis-setup analysis recent format
 
 setup:
 	cd "$(EXT_DIR)" && npm install
@@ -71,6 +71,11 @@ analysis-setup:
 
 analysis:
 	cd tools && MPLBACKEND=Agg $(ANALYSIS_PY) explore.py
+
+# 実行中の実験の直近 N 分を分析する（make recent LAST=10 / make recent SINCE=14:05）
+LAST ?= 15
+recent:
+	cd tools && $(ANALYSIS_PY) recent.py --last $(LAST) $(if $(SINCE),--since $(SINCE))
 
 # TypeScript は Prettier、Python は ruff で整形する（ruff は make analysis-setup で入る）
 format:
