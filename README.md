@@ -23,6 +23,6 @@ make experiment   # MakeCode・ロガー・問題サイト・API をまとめて
 
 ## ドキュメント
 
-- [セットアップと起動](docs/setup.md)
+- [セットアップと起動](docs/setup.md)（Windows は [setup-windows.md](docs/setup-windows.md)）
 - [実験の進め方とデータの流れ](docs/experiment.md)
 - [実験データの分析](docs/analysis.md)

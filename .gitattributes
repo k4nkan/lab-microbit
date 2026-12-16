@@ -1,0 +1,2 @@
+# Windows の Git でも .sh を LF のまま取り出す（CRLF だと bash で動かない）
+*.sh text eol=lf

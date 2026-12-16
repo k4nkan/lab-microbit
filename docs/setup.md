@@ -9,7 +9,7 @@
 | Python 3 | API（FastAPI）、editor UI の配信（`python3 -m http.server`）、分析 | 3.10 以上 |
 | Chrome または Edge | MakeCode から micro:bit への書き込み・記録（WebUSB） | Safari・Firefox は WebUSB 非対応 |
 
-- macOS を前提にしています（Makefile でブラウザを `open` で開き、`make stop` で `lsof` を使うため）。`git` と `make` は Xcode Command Line Tools（`xcode-select --install`）で入ります。
+- macOS を前提にしています（Makefile でブラウザを `open` で開き、`make stop` で `lsof` を使うため）。`git` と `make` は Xcode Command Line Tools（`xcode-select --install`）で入ります。Windows では `make` の代わりに Git Bash で起動スクリプトを使います → [setup-windows.md](setup-windows.md)
 - `make setup` と、MakeCode で拡張を GitHub から読み込むときにネットワーク接続が必要です。
 - micro:bit はデータ転送に対応した USB ケーブルでつなぎます。
 - 統合ログは PC の時刻で並べるため、時刻の自動設定を有効にしておきます。
