@@ -28,3 +28,19 @@ unassigned/makecode-<logger_session_id>.jsonl  # 実験の外で記録された�
 ```
 
 実験が終わったら、[analysis.md](analysis.md) の手順で分析用データセットにまとめます。
+
+## バックアップ
+
+```bash
+make backup
+```
+
+研究 DB（`research.db`）と `exports/`・`archive/`・`windows/`（別の PC から持ってきたデータ）を、日付つきの `lab-microbit-data-<日時>.tar.gz` にまとめて保存します。`datasets/` は DB から作り直せるので含めません。
+
+保存先は、リポジトリ直下の `backup.local.env`（gitignore 済み）に書きます。
+
+```bash
+echo 'BACKUP_DIR="/path/to/backup"' > backup.local.env
+```
+
+実験データは参加者 ID で管理し、氏名とは結びつけない前提で集めています。保存先は管理者がはっきりした場所 1 か所にし、削除の依頼があったときはバックアップからも消します。

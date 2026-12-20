@@ -18,3 +18,5 @@ tools/out/
 research/
 
 tmp
+# 実験データのバックアップ先（scripts/backup-data.sh）。PC ごとのパスなのでコミットしない
+backup.local.env

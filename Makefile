@@ -12,7 +12,7 @@ API_PORT := 8000
 SITE_PORT := 5173
 ANALYSIS_PY := $(if $(wildcard $(ROOT_DIR)/tools/.venv/bin/python),$(ROOT_DIR)/tools/.venv/bin/python,python3)
 
-.PHONY: setup dev experiment build stop dataset analysis-setup analysis recent format
+.PHONY: setup dev experiment build stop dataset backup analysis-setup analysis recent format
 
 setup:
 	cd "$(EXT_DIR)" && npm install
@@ -64,6 +64,10 @@ stop:
 
 dataset:
 	python3 tools/build-dataset.py --all
+
+# 研究 DB・生ログを tar.gz にまとめて BACKUP_DIR（backup.local.env）に保存する
+backup:
+	scripts/backup-data.sh
 
 analysis-setup:
 	python3 -m venv tools/.venv
