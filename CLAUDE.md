@@ -10,6 +10,7 @@ micro:bit / MakeCode を使った学習実験の研究リポジトリ。実験�
 
 ## 必要に応じて読むもの
 
+- 未完了のタスク: `research/todo.md`
 - 直近の進捗: `research/log/` の新しい日付から数件
 - 設計判断の経緯: `research/decisions/`
 - 実験の条件・事前説明: `research/experiments/実験概要.md`
@@ -42,6 +43,7 @@ make format       # TypeScript（Prettier）と Python（ruff）を整形
 ## 規約
 
 - ドキュメント・UI・研究ノートは日本語。
+- 「つまずき」「ルールが鳴る」のような抽象的な言い方を使わず、何が起きたかで書く（例: 一時停止を入れ忘れてボールが画面の外へ出た、30 秒で自分で直した）。困っている場面は、理解の途中の試行錯誤か、機材トラブル・作業の停滞・教材の不備かがわかるように書く。研究ノート・Figma・資料すべてに当てはめる。
 - コミットメッセージは Conventional Commits（`feat:` / `fix:` / `chore:` …）で英語。
 - 実験データ（`microbit-research-website/backend/data/`）は gitignore 済み。参加者に関する情報をコミットしない。
 - このリポジトリは **public**。`research/` は別の private リポジトリ（独立した git）で管理しているため、研究ノートの内容を README やコードコメントに転記しない。研究ノートのコミットは `research/` の中で行う。
@@ -50,4 +52,5 @@ make format       # TypeScript（Prettier）と Python（ruff）を整形
 
 - 作業で重要な判断をしたら `research/decisions/YYYY-MM-DD-<題名>.md` に `research/_templates/decision.md` の形式で残す。
 - その日の進捗は `/log` で `research/log/YYYY-MM-DD.md` にまとめる。ゼミ・MTG の内容も別ファイルにせず、その日のログに書く。
+- タスクは `research/todo.md` だけで管理する。ログに「次にやること」を書き写さない。
 - 教材（`tasks.ts`）やログ形式を変えたら、`TASK_VERSION` の更新と、どの実験から変わったかを決定記録に書く。
