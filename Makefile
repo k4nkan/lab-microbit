@@ -81,7 +81,7 @@ LAST ?= 15
 recent:
 	cd tools && $(ANALYSIS_PY) recent.py --last $(LAST) $(if $(SINCE),--since $(SINCE))
 
-# TypeScript は Prettier、Python は ruff で整形する（ruff は make analysis-setup で入る）
+# TypeScript は Prettier、Python は ruff で整形する（ruff は make analysis-setup で入る。設定ファイルとキャッシュは置かない）
 format:
 	cd "$(RESEARCH_SITE_DIR)/frontend" && npm run format
-	$(ANALYSIS_PY) -m ruff format tools "$(RESEARCH_SITE_DIR)/backend/app"
+	$(ANALYSIS_PY) -m ruff format --no-cache --line-length 120 tools "$(RESEARCH_SITE_DIR)/backend/app"
