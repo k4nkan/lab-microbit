@@ -10,7 +10,7 @@ Mac の `make` の代わりに、Git に付いてくる Git Bash で `scripts/ex
 | --- | --- |
 | Git | [git-scm.com](https://git-scm.com/download/win) のインストーラー（設定はすべて既定のまま）。Git Bash も一緒に入る |
 | Node.js | [nodejs.org](https://nodejs.org/) の LTS（22 以上） |
-| Python | [python.org](https://www.python.org/downloads/windows/) の 3.10 以上。最初の画面で「Add python.exe to PATH」にチェック |
+| Python | [python.org](https://www.python.org/downloads/windows/) の 3.13 系（最新版だと API の依存パッケージがまだ対応していないことがある）。最初の画面で「Add python.exe to PATH」にチェック |
 | Chrome または Edge | Edge は最初から入っている |
 
 あわせて、Windows の時刻の自動設定をオンにし（ログの時刻はブラウザ側の時計で記録される）、実験中にスリープしないよう電源の設定で「なし」にしておきます。
@@ -58,15 +58,16 @@ cd ~/lab-microbit
 
 **分析用の PC で**
 
-3. USB メモリの `data` を、たとえば `~/Downloads/win-data/` にコピーする。
+3. USB メモリの `data` を、分析用の PC の `microbit-research-website/backend/data/windows/<日付>/` にコピーする（gitignore 済みで、`make backup` にも含まれる）。コピーしたら USB メモリからは消す。
 4. コピーした DB を指定してデータセットを作る。分析用の PC の `research.db` には手を加えない。
 
    ```bash
-   python3 tools/build-dataset.py --db ~/Downloads/win-data/research.db P-XXXX
+   python3 tools/build-dataset.py --db microbit-research-website/backend/data/windows/<日付>/research.db P-XXXX
    ```
 
-   データセットはほかの実験と同じ `backend/data/datasets/` に入り、`make analysis` や `mblog.load("P-XXXX")` で読める。生ログ（`exports/sessions/<開始日時>_<参加者ID>/`）も、分析用の PC の同じ場所にコピーしておく。
+   データセットはほかの実験と同じ `backend/data/datasets/` に入り、`make analysis` や `mblog.load("P-XXXX")` で読める。
 5. `make dataset`（`--all`）は分析用の PC の DB しか見ないので、Windows で取った実験は作り直されない。作り直すときは 4. のコマンドを使う。
+6. `make backup` でバックアップを取る（[experiment.md](experiment.md#バックアップ)）。
 
 ## うまくいかないとき
 
