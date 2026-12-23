@@ -1,0 +1,21 @@
+title: lab-microbit
+groups:
+  - {id: site, label: microbit-research-website}
+nodes:
+  - {id: participant, label: 参加者,        col: 0, row: 0}
+  - {id: site,        label: 問題サイト,    col: 1, row: 0, icon: react,   group: site}
+  - {id: api,         label: API,           col: 2, row: 0, icon: fastapi, group: site}
+  - {id: db,          label: research.db,   col: 3, row: 0, icon: sqlite,  group: site}
+  - {id: makecode,    label: MakeCode,      col: 1, row: 1}
+  - {id: logger,      label: Edit Logger,   col: 2, row: 1, icon: ts}
+  - {id: tools,       label: 分析ツール,    col: 3, row: 1, icon: python}
+  - {id: microbit,    label: "micro:bit",   col: 1, row: 2}
+edges:
+  - {from: participant, to: site}
+  - {from: participant, to: makecode}
+  - {from: site,        to: api,      both: true}
+  - {from: api,         to: db}
+  - {from: makecode,    to: logger}
+  - {from: logger,      to: api}
+  - {from: db,          to: tools}
+  - {from: makecode,    to: microbit, both: true}

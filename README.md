@@ -4,6 +4,10 @@ micro:bit / MakeCode を用いたプログラミング学習で、制作ログ�
 
 ## 構成
 
+![Architecture](https://stack-viz.kanta-y-0126.workers.dev/api/card?repo=k4nkan/lab-microbit)
+
+図は [`stack.yaml`](stack.yaml) から生成しています。
+
 | パス | 内容 |
 | --- | --- |
 | [`microbit-edit-logger/`](https://github.com/k4nkan/microbit-edit-logger) | MakeCode 拡張（submodule）。コード変更・起動・センサー値を記録 |
