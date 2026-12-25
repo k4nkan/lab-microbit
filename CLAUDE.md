@@ -11,9 +11,9 @@ micro:bit / MakeCode を使った学習実験の研究リポジトリ。実験�
 ## 必要に応じて読むもの
 
 - 未完了のタスク: `research/todo.md`
-- 直近の進捗: `research/log/` の新しい日付から数件
+- 直近の進捗: `research/log/YYYY-MM/` の新しい日付から数件
 - 設計判断の経緯: `research/decisions/`
-- 実験の条件・事前説明: `research/experiments/実験概要.md`
+- 実験の条件・事前説明: `research/experiments/手順/実験概要.md`
 - リポジトリ・参考文献のリンク: `research/links.md`
 - 起動・実験の流れ・分析手順: `docs/`（[setup](docs/setup.md) / [experiment](docs/experiment.md) / [analysis](docs/analysis.md)）
 
@@ -51,6 +51,6 @@ make format       # TypeScript（Prettier）と Python（ruff）を整形
 ## 研究ノートの扱い
 
 - 作業で重要な判断をしたら `research/decisions/YYYY-MM-DD-<題名>.md` に `research/_templates/decision.md` の形式で残す。
-- その日の進捗は `/log` で `research/log/YYYY-MM-DD.md` にまとめる。ゼミ・MTG の内容も別ファイルにせず、その日のログに書く。
+- その日の進捗は `/log` で `research/log/YYYY-MM/YYYY-MM-DD.md` にまとめる。ゼミ・MTG の内容も別ファイルにせず、その日のログに書く。
 - タスクは `research/todo.md` だけで管理する。ログに「次にやること」を書き写さない。
 - 教材（`tasks.ts`）やログ形式を変えたら、`TASK_VERSION` の更新と、どの実験から変わったかを決定記録に書く。

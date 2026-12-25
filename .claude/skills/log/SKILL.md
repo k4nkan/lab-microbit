@@ -1,6 +1,6 @@
 ---
 name: log
-description: その日の作業を research/log/YYYY-MM-DD.md に進捗ログとしてまとめる。「/log」「今日の進捗まとめて」で使う。
+description: その日の作業を research/log/YYYY-MM/YYYY-MM-DD.md に進捗ログとしてまとめる。「/log」「今日の進捗まとめて」で使う。
 ---
 
 # 進捗ログを書く
@@ -11,7 +11,7 @@ description: その日の作業を research/log/YYYY-MM-DD.md に進捗ログと
    - submodule（`microbit-edit-logger`）にも同様に変更があれば見る
    - この会話でやったこと・決めたこと・詰まったこと
    - `research/todo.md`（未完了のタスク）
-3. `research/log/YYYY-MM-DD.md` を `research/_templates/daily.md` の見出しで書く。既にあれば消さずに追記・統合する。
+3. `research/log/YYYY-MM/YYYY-MM-DD.md` を `research/_templates/daily.md` の見出しで書く。既にあれば消さずに追記・統合する。
    - 「やったこと」は研究上の意味がわかる粒度で書く（ファイル名の羅列にしない）。
    - 短く書く。1 項目 1〜2 行。決定記録・分析メモ・Figma に詳しく書いたものはリンクにして、ログには結論だけ書く。
    - 前のログの内容を書き写さない（「12/07 から変わらず」なども書かない）。
